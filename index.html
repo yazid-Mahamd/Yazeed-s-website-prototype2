@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يزيد محمد المنجي</title>
+    <style>
+        :root {
+            /* Light Mode - Linktree Minimal Clean */
+            --bg-color: #f7f7f7;
+            --card-bg: #ffffff;
+            --text-color: #000000;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --btn-hover: #f0f0f0;
+            --border-radius: 30px;
+            --transition: all 0.25s cubic-bezier(0.08, 0.52, 0.52, 1);
+            
+            /* لون الأيقونات الأزرق */
+            --icon-color: #1877f2;
+        }
+
+        body.dark-theme {
+            /* Dark Mode - Dark Linktree Minimal */
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: #333333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --btn-hover: #2a2a2a;
+            
+            /* لون الأيقونات الأزرق في الوضع الليلي */
+            --icon-color: #3897f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            direction: rtl;
+            display: flex;
+            justify-content: center;
+            padding: 40px 16px;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 580px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Top Bar / Theme Toggle */
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .theme-toggle-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        /* Header / Profile Info */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            width: 100%;
+        }
+
+        .company-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .company-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Navigation Pills */
+        .nav-buttons {
+            display: flex;
+            width: 100%;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            background-color: var(--card-bg);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .nav-btn.active, .nav-btn:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            border-color: var(--text-color);
+        }
+
+        /* Content Sections */
+        .page-content {
+            width: 100%;
+            display: none;
+        }
+
+        .page-content.active {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Linktree Style Buttons */
+        .link-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 16px 24px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.98rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .link-card:hover {
+            transform: scale(1.015);
+            background-color: var(--btn-hover);
+        }
+
+        .link-icon-svg {
+            position: absolute;
+            right: 20px;
+            width: 20px;
+            height: 20px;
+            fill: var(--icon-color); /* اللون الأزرق للأيقونات */
+        }
+
+        /* Shop Item Container */
+        .product-card {
+            width: 100%;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .product-image-container {
+            width: 100%;
+            background-color: var(--btn-hover);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-badge {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .btn-post {
+            width: 100%;
+            padding: 12px 0;
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .btn-post:hover {
+            opacity: 0.88;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Top Theme Toggle Bar -->
+        <div class="top-bar">
+            <button id="themeToggle" class="theme-toggle-btn">Dark</button>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <h1 class="company-name">يزيد محمد المنجي</h1>
+            <p id="page-subtitle" class="company-desc">الروابط والمعلومات الرسمية</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-buttons">
+            <button class="nav-btn active" onclick="switchPage('links', this)">Links</button>
+            <button class="nav-btn" onclick="switchPage('shop', this)">Shop</button>
+        </nav>
+
+        <!-- Links Pages -->
+        <main id="links-page" class="page-content active">
+            <a href="https://wa.me/201092093355" target="_blank" class="link-card">
+                <svg class="link-icon-svg" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.124.553 4.197 1.603 6.013L0 24l6.166-1.616a12.016 12.016 0 005.865 1.517h.005c6.645 0 12.03-5.385 12.03-12.031 0-3.213-1.252-6.234-3.525-8.508A11.95 11.95 0 0012.031 0z"/></svg>
+                <span>واتساب: 01092093355</span>
+            </a>
+
+            <a href="tel:01092093355" class="link-card">
+                <svg class="link-icon-svg" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span>رقم الهاتف: 01092093355</span>
+            </a>
+
+            <a href="https://www.facebook.com/share/1A4Pp3ott2/" target="_blank" class="link-card">
+                <svg class="link-icon-svg" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span>فيسبوك (Facebook)</span>
+            </a>
+
+            <a href="https://vm.tiktok.com/ZS9BfukLfMfnM-bEktr/" target="_blank" class="link-card">
+                <svg class="link-icon-svg" viewBox="0 0 24 24"><path d="M12.525 0h3.08c.12 1.666.953 3.199 2.26 4.1 1.32.91 2.96 1.25 4.545 1.15v3.28a8.552 8.552 0 0 1-3.69-.87A8.358 8.358 0 0 1 15.6 5.6v8.65c0 4.14-3.36 7.5-7.5 7.5S0 18.39 0 14.25s3.36-7.5 7.5-7.5c.46 0 .91.04 1.36.12v3.37a4.135 4.135 0 0 0-1.36-.23 4.14 4.14 0 1 0 4.14 4.14V0z"/></svg>
+                <span>تيك توك (TikTok)</span>
+            </a>
+
+            <a href="#" class="link-card">
+                <svg class="link-icon-svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5-2.5z"/></svg>
+                <span>العنوان: المنصورة</span>
+            </a>
+        </main>
+
+        <!-- Shop Page -->
+        <main id="shop-page" class="page-content">
+            <div class="product-card">
+                <div class="product-image-container">
+                    <div class="product-badge">🏆 تكريم هكاثون 2026</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">بوست تكريم هكاثون 2026</h3>
+                    <a href="https://www.facebook.com/share/p/19MX7RiUD4/" target="_blank" class="btn-post">
+                        زيارة البوست
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchPage(page, btn) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(page + '-page').classList.add('active');
+            btn.classList.add('active');
+
+            const subtitle = document.getElementById('page-subtitle');
+            if (page === 'shop') {
+                subtitle.textContent = "أحدث الفعاليات والمنشورات";
+            } else {
+                subtitle.textContent = "الروابط والمعلومات الرسمية";
+            }
+        }
+
+        const themeToggleBtn = document.getElementById("themeToggle");
+        const currentTheme = localStorage.getItem("theme");
+
+        if (currentTheme === "dark") {
+            document.body.classList.add("dark-theme");
+            themeToggleBtn.textContent = "Light";
+        } else {
+            themeToggleBtn.textContent = "Dark";
+        }
+
+        themeToggleBtn.addEventListener("click", () => {
+            document.body.classList.toggle("dark-theme");
+            let theme = "light";
+            
+            if (document.body.classList.contains("dark-theme")) {
+                theme = "dark";
+                themeToggleBtn.textContent = "Light";
+            } else {
+                themeToggleBtn.textContent = "Dark";
+            }
+            localStorage.setItem("theme", theme);
+        });
+    </script>
+</body>
+</html>
